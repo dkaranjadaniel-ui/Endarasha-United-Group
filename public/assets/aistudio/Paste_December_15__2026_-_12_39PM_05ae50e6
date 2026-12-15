@@ -1,0 +1,1712 @@
+make a system for a group that help each other in case of death to family member the contribution is 500, and in case of a disease 500 ask me more questions
+We can develop a Group Welfare Management System to help members support one another financially during difficult times, especially in cases of death or illness.
+
+The system will allow administrators to register members, record contributions, manage welfare cases, track payments and generate financial reports.
+
+Let's develop it step by step so that it meets your group's needs.
+
+1. Initial system structure
+Proposed system name: Group Welfare and Support Management System
+
+The initial contribution rules will be:
+
+Welfare category
+
+Contribution
+
+Death of a family member
+
+KES 500
+
+Member suffering from a disease
+
+KES 500
+
+The system can include:
+
+Member registration and management.
+
+Recording welfare cases.
+
+Tracking each member's contributions.
+
+Recording payments received and outstanding contributions.
+
+Recording disbursements to affected members.
+
+Financial statements and reports.
+
+Administrator and member accounts.
+
+2. Let's establish the requirements
+Question 1: How should the KES 500 contribution work?
+
+When a member experiences death or illness, how should other members contribute?
+
+
+Every member contributes KES 500 for each reported incident.
+
+Every member contributes KES 500 monthly into a common welfare fund, regardless of incidents.
+
+KES 500 monthly, plus an additional KES 500 whenever there is a death or illness.
+
+Other arrangement.
+3. Other requirements we will establish
+After your first answer, we will cover:
+
+2. Who qualifies for death assistance? (Parents, spouse, children, siblings, etc.)
+
+3. Which illnesses qualify for assistance?
+
+4. How much should the affected member receive?
+
+5. Should there be a maximum number of claims per member per year?
+
+6. Should contributions be compulsory for all registered members?
+
+7. Should members who have outstanding contributions qualify for assistance?
+
+8. Who approves welfare payments?
+
+9. Should the system support M-Pesa and manual payments?
+
+10. Should members have accounts to view their contribution history and welfare cases?
+
+We will build this into a working web-based system once the requirements are agreed.
+
+This might also interest you.
+
+
+
+Every member contributes KES 500 for each reported incident.
+Requirement confirmed
+The system will operate on a per-incident contribution basis.
+
+Every time a member reports a qualifying death, all members contribute KES 500.
+
+Every time a member reports a qualifying illness, all members contribute KES 500.
+
+Each incident will be recorded separately, with its own contribution and payment records.
+
+Question 2: Which family members should qualify for death assistance?
+Select all that apply.
+
+
+Spouse
+
+Children
+
+Parents
+
+Brothers and sisters
+
+Parents-in-law
+
+Grandparents
+Other qualifying family members (optional)
+
+Specify other family members
+This might also interest you.
+
+
+
+A,
+Just to confirm, you have selected Option A.
+
+Do you mean Spouse only, or were you referring to another option in the previous question?
+
+I want to make sure the system applies the correct death-benefit rules.
+
+Every member contributes KES 500 for each reported incident 2. Parents, spouse, children 3. provided one is hospitalised and confirmed by two members 4.The group has 37 members each contributing 500 and in case of burial two members are sent and provided with fare which is decided by the officials shared and contributed by members 5. no 6.yes 7.no, not contributing will lead to not being assisted 8.Three officials chairman, secretary and treasurer 9. yes 10.yes
+Excellent. We now have the main requirements for your Group Welfare Management System. The system will be designed around 37 members, with contributions collected whenever a member experiences a qualifying incident.
+
+1. Confirmed system requirements
+Requirements recorded
+A. Membership and contributions
+Item
+
+Requirement
+
+Total members
+
+37
+
+Contribution per incident
+
+KES 500 per member
+
+Contribution frequency
+
+Whenever a qualifying incident occurs
+
+Compulsory contributions
+
+Yes
+
+Payment methods
+
+M-Pesa and manual recording
+
+Member accounts
+
+Yes
+
+B. Death assistance
+Eligible family members:
+
+Parents
+
+Spouse
+
+Children
+
+Additional arrangements:
+
+Two group representatives will attend the burial.
+
+Their transport fare will be determined by the officials.
+
+The fare will be shared among members through contributions.
+
+C. Illness assistance
+A member qualifies when:
+
+The member is hospitalised.
+
+The illness is confirmed by two group members.
+
+D. Eligibility rules
+Members must be contributing to qualify for assistance.
+
+Members with outstanding contributions will not receive assistance.
+
+There will be no annual limit on the number of claims.
+
+E. Management and administration
+The system will have three officials:
+
+Chairman
+
+Secretary
+
+Treasurer
+
+The three officials will manage and approve welfare activities.
+
+2. Financial projection
+If all 37 members contribute KES 500 for one incident:
+
+Total contribution per incident
+
+KES 18,500
+Number of members
+
+37
+
+Contribution per member
+
+KES 500
+
+Total collection
+
+KES 18,500
+
+3. Next question: How should illness and death benefits be paid?
+Suppose one member is hospitalised or loses a qualifying family member.
+
+Should the group:
+
+
+Give the affected member the entire amount collected (KES 18,500).
+
+Give the affected member a fixed amount determined by the group.
+
+Different amounts for death and illness.
+
+Allow the three officials to determine the amount for each incident.
+Once we settle this, we can establish the remaining rules and build the actual working application, including member registration, contributions, claims, approvals, M-Pesa records and financial reports.
+
+This might also interest you.
+
+
+
+yes
+Confirmed. The system will have different benefit amounts for death and illness.
+
+Question 4: How much should be paid?
+Please specify the benefit for each category.
+
+1. Death assistance
+
+Amount paid to a member following the death of a qualifying family member.
+
+
+Entire collection (KES 18,500)
+
+Different fixed amount
+2. Illness assistance
+
+Amount paid when a member is hospitalised.
+
+
+Entire collection (KES 18,500)
+
+Different fixed amount
+This will allow the system to calculate the correct benefit and track the money collected and paid out for every incident.
+
+1.Entire collection (KES 18,500) 2.Entire collection (KES 18,500) The group also conduct annual meeting and end of year party and contributes for the party
+Excellent. We will include an additional module for Annual General Meeting (AGM) and End-of-Year Party Management.
+
+1. Updated welfare system requirements
+Confirmed Death and illness benefits
+
+Category
+
+Benefit
+
+Death of parent, spouse or child
+
+KES 18,500
+
+Hospitalisation of a member
+
+KES 18,500
+
+Burial representatives
+
+2 members
+
+Burial transport
+
+Determined by officials and shared among members
+
+The KES 18,500 represents the full collection from all 37 members at KES 500 each.
+
+2. New module: Annual meeting and end-of-year party
+The system will also manage:
+
+Annual meeting records.
+
+End-of-year party contributions.
+
+Party expenditure and receipts.
+
+Attendance register.
+
+Meeting minutes and resolutions.
+
+Annual financial statements.
+
+3. Question 5: How should party contributions work?
+How much should each member contribute towards the annual party?
+
+
+Fixed amount per member every year.
+
+Amount decided by the three officials each year.
+
+Amount agreed upon by members during a meeting.
+
+Other arrangement.
+We will keep party funds separate from welfare funds so that money collected for emergencies is never accidentally spent on celebrations.
+
+Annual party contribution is determined by the three officials.
+Confirmed
+The annual party contribution will be determined by the three officials:
+
+Chairman
+
+Secretary
+
+Treasurer
+
+The officials will set the annual contribution, and the system will record the amount, payments received and party expenditure.
+
+The party account will remain separate from the welfare account.
+
+Question 6: Annual meeting contributions
+How should the annual meeting expenses be financed?
+
+Included in the annual party contribution.
+
+Separate contribution from every member.
+
+Paid from the group's general funds.
+
+Determined by the three officials each year.
+
+Which arrangement do you prefer?
+
+Separate contribution from every member
+Confirmed
+The annual meeting will have a separate contribution collected from every member.
+
+The system will therefore maintain three separate financial accounts:
+
+Welfare Fund: Death and hospitalisation contributions.
+
+Party Fund: Annual end-of-year party contributions, determined by the three officials.
+
+Annual Meeting Fund: Separate contributions for the annual meeting.
+
+Question 7: Who determines the annual meeting contribution?
+A. Chairman, Secretary and Treasurer.
+
+B. All members during the annual meeting.
+
+C. A fixed amount agreed upon by the group.
+
+Which option do you prefer?
+
+please combine the two, party fund and annual meeting fund, since the party fund caters for the meeting since it is done at the same day
+Agreed. We will combine the Annual Meeting Fund and End-of-Year Party Fund into one account, since both activities take place on the same day.
+
+Updated financial structure
+The system will now have only two main accounts:
+
+Account
+
+Purpose
+
+Welfare Fund
+
+Death and hospitalisation assistance
+
+Annual Meeting & Party Fund
+
+Annual meeting, end-of-year party, meals, venue and related expenses
+
+Rules for the Annual Meeting & Party Fund
+Every member contributes.
+
+The three officials determine the annual contribution.
+
+Contributions and expenditure are recorded separately from welfare transactions.
+
+Attendance and meeting minutes are maintained.
+
+The system generates an annual financial report.
+
+Question 7: How should the annual contribution be approved?
+Should the chairman, secretary and treasurer:
+
+A. Decide the amount and implement it directly.
+
+B. Propose the amount, then seek approval from all members.
+
+C. Decide the amount in consultation with members.
+
+This will determine the approval workflow in the application.
+
+c
+Confirmed
+The annual meeting and party contribution will be determined by the three officials in consultation with members.
+
+The process will be:
+
+Officials propose the annual contribution.
+
+Members are consulted.
+
+The agreed amount is recorded in the system.
+
+The treasurer records collections and expenditure.
+
+Question 8: How should the three officials approve welfare assistance?
+A. All three officials must approve every claim.
+
+B. Any two of the three officials can approve a claim.
+
+C. The chairman approves, while the secretary and treasurer verify the records.
+
+Which arrangement would you prefer?
+
+back to no 7. Decide the amount and implement it directly. 8.A
+Understood. I have updated both decisions.
+
+Updated decisions
+Question 7: Annual meeting and party contribution
+
+Final decision
+The three officials (Chairman, Secretary and Treasurer) will:
+
+Determine the annual contribution.
+
+Implement the agreed amount directly.
+
+Communicate the contribution to all members.
+
+Ensure the treasurer records all payments and expenditure.
+
+Question 8: Approval of welfare assistance
+
+Confirmed
+All three officials must approve every welfare claim before payment is made.
+
+Question 9: How should members make their contributions?
+Which payment arrangement should the system support?
+
+A. M-Pesa Paybill.
+
+B. M-Pesa Till Number.
+
+C. Cash payments recorded manually by the treasurer.
+
+D. Both M-Pesa and cash/manual recording.
+
+E. M-Pesa Paybill, M-Pesa Till and cash/manual recording.
+
+9.D
+Confirmed
+The system will support both:
+
+M-Pesa payments – members make contributions electronically.
+
+Cash/manual payments – the treasurer records payments received in cash.
+
+Each transaction will capture the member, amount, date, payment method and transaction reference where applicable.
+
+Question 10: Member access and visibility
+What information should ordinary members be able to see when they log into the system?
+
+A. Their own contributions and payment history only.
+
+B. Contributions and payment status of all 37 members.
+
+C. All members' contributions, welfare cases, collections, disbursements and group financial reports.
+
+D. All financial records except confidential member information.
+
+Which option do you prefer?
+
+C
+Confirmed
+All members will have access to view the group's financial activities.
+
+Members will be able to see:
+
+Contributions made by all 37 members.
+
+Outstanding contributions.
+
+Reported death and illness cases.
+
+Welfare collections and payments.
+
+Annual meeting and party contributions.
+
+Group expenditure and financial reports.
+
+Only authorised officials will be able to record, edit or approve transactions.
+
+Question 11: Member registration and login
+How should members access the system?
+
+A. Each member has a username and password.
+
+B. Each member uses their phone number and password.
+
+C. Each member uses their phone number and a one-time verification code (OTP).
+
+D. Both phone number/password and OTP.
+
+Which option do you prefer?
+
+11.B the password to be the same for all the members
+Requirement noted
+The system will use:
+
+Username: Each member's registered phone number.
+
+Password: A common password shared by all members.
+
+One security recommendation: I suggest using the same initial password for everyone, but requiring each member to create a personal password on their first login. This protects members' accounts and helps identify who performed each action.
+
+Question 12: Member registration
+Who should be allowed to register new members?
+
+A. Chairman only.
+
+B. Secretary only.
+
+C. Any of the three officials.
+
+D. All three officials, but registration requires approval by the chairman.
+
+Which option do you prefer?
+
+This might also interest you.
+
+
+
+12.A
+Confirmed
+The Chairman alone will have authority to register new members.
+
+The Chairman will be able to:
+
+Register new members.
+
+Enter their full names and phone numbers.
+
+Assign membership numbers.
+
+Activate or deactivate membership.
+
+View the complete membership register.
+
+Question 13: Member leaving the group
+What should happen when a member leaves the group?
+
+A. The Chairman deactivates the account, but all previous financial records remain accessible.
+
+B. The member's account is deleted completely.
+
+C. The member's account is deactivated, and only officials can access their historical records.
+
+I recommend option C to preserve financial accountability and member privacy.
+
+Which option do you choose?
+
+13.C
+Confirmed
+When a member leaves the group:
+
+The Chairman deactivates the member's account.
+
+The member can no longer log in.
+
+Historical contribution and payment records are retained.
+
+Only the three officials can access the former member's historical records.
+
+The member's records will not be permanently deleted.
+
+Question 14: Welfare incident reporting
+Who should be allowed to report a death or illness incident in the system?
+
+A. Any registered member.
+
+B. Chairman only.
+
+C. Secretary only.
+
+D. Any of the three officials.
+
+My recommendation is A: Any registered member can report an incident, but the three officials must approve it before contributions are requested and assistance is paid.
+
+Which option do you choose?
+
+A But in case of illness one member is sent to confirm in the hospital admitted, the member is selected by chairman
+Confirmed
+The incident reporting and verification process will work as follows.
+
+1. Death cases
+Any registered member can report a death.
+
+The incident is recorded in the system.
+
+The three officials review and approve the claim.
+
+Contributions of KES 500 per member are requested.
+
+The affected member receives KES 18,500.
+
+2. Illness cases
+Any registered member can report an illness.
+
+The Chairman selects one member to visit the hospital.
+
+The selected member physically confirms that the affected member is admitted.
+
+The verification member submits confirmation.
+
+All three officials approve the claim.
+
+Contributions of KES 500 per member are requested.
+
+The affected member receives KES 18,500.
+
+The system will record the name of the person selected by the Chairman and their verification report.
+
+Question 15: Contribution payment deadline
+After a death or illness has been approved, how long should members be given to pay their KES 500 contribution?
+
+A. Within 24 hours.
+
+B. Within 48 hours.
+
+C. Within 3 days.
+
+D. Within 7 days.
+
+E. The Chairman sets the deadline for each incident.
+
+Which option do you prefer?
+
+c
+Confirmed
+Question 15: Contribution deadline
+
+Members will have 3 days (72 hours) to pay their KES 500 contribution after a welfare incident has been approved.
+
+The system will:
+
+Record the date the contribution request is issued.
+
+Calculate the three-day deadline.
+
+Track members who have paid.
+
+Identify outstanding contributions.
+
+Allow the treasurer to record M-Pesa and cash payments.
+
+Question 16: Welfare contribution reminders
+Should the system automatically remind members who have not paid?
+
+A. Yes, send SMS reminders.
+
+B. Yes, show notifications inside the system only.
+
+C. Both SMS and system notifications.
+
+D. No reminders.
+
+Which option do you prefer?
+
+SMS AND show notifications inside the system and  EVERY ONE can see the notification
+Confirmed
+The system will support both SMS reminders and in-system notifications, visible to all 37 members.
+
+Notification features
+All members receive an SMS when a death or illness incident is approved.
+
+All members see the notification when they log in.
+
+Reminders are sent to members who have not paid their KES 500.
+
+Everyone can see the contribution deadline.
+
+Payment updates are displayed as members pay.
+
+The system shows outstanding contributions.
+
+Question 17: Burial transport contributions
+When two members are selected to represent the group at a burial, how should their transport fare be financed?
+
+A. The fare is shared equally among all 37 members as an additional contribution.
+
+B. The fare is paid from the KES 18,500 welfare collection.
+
+C. The fare is determined by the officials and collected separately from members.
+
+D. The fare is paid from available group funds.
+
+Which arrangement do you prefer?
+
+a
+Confirmed
+Question 17: Burial transport
+The transport fare for the two group representatives will be:
+
+Determined by the three officials.
+
+Shared equally among all 37 members.
+
+Collected as an additional contribution, separate from the KES 500 welfare contribution.
+
+Recorded separately in the system.
+
+Example: If the transport fare is KES 3,700, each member contributes KES 100.
+
+Question 18: Financial management and reports
+Which financial reports should the Treasurer be able to generate?
+
+A. Daily contribution reports.
+
+B. Individual member contribution statements.
+
+C. Death and illness assistance reports.
+
+D. Annual financial statements showing all money received and spent.
+
+E. All the above.
+
+I recommend E, so the group maintains complete financial accountability.
+
+e
+Confirmed
+The Treasurer will have access to all five reporting functions:
+
+Daily contribution reports.
+
+Individual member contribution statements.
+
+Death and illness assistance reports.
+
+Annual financial statements.
+
+Complete income and expenditure reports.
+
+Question 19: System name
+What name would you like displayed on the login page, dashboard, reports and receipts?
+
+For example:
+
+Group Welfare Association.
+
+Members Welfare Association.
+
+Your group's official registered name.
+
+What is the official name of your group?
+
+ENDARASHA UNITED GROUP
+Group name confirmed
+The application will be called:
+
+ENDARASHA UNITED GROUP
+Welfare Management System
+
+The name will appear on the login page, dashboard, contribution statements, receipts and financial reports.
+
+Question 20: Application access
+Where would you like members to access the system?
+
+A. Website accessible through computers and smartphones.
+
+B. Android mobile application.
+
+C. Both website and Android application.
+
+My recommendation is A initially, because members can access it using their phones without installing an application.
+
+Which option do you prefer?
+
+For the members access setup, here’s a WhatsApp messaging integration option.
+
+
+
+B
+Confirmed
+ENDARASHA UNITED GROUP will be developed as an Android mobile application.
+
+Members will be able to:
+
+Log in using their registered phone numbers.
+
+View welfare contributions and payment history.
+
+Report deaths and illnesses.
+
+Receive SMS and in-app notifications.
+
+View group financial reports.
+
+Track outstanding contributions.
+
+Officials will have additional administrative functions according to their roles.
+
+Question 21: Internet connectivity
+How should the Android application operate?
+
+A. Internet required at all times.
+
+B. Work offline when there is no internet, then synchronise records when internet returns.
+
+I recommend B, especially for members who may occasionally have poor internet connectivity.
+
+B
+Confirmed
+The Android application will support offline operation with automatic synchronisation when internet connectivity returns.
+
+This means:
+
+Members can view previously downloaded information offline.
+
+Incident reports can be prepared offline.
+
+Payment records entered by authorised officials can be saved locally and synchronised when internet returns.
+
+The system will prevent duplicate transaction records during synchronisation.
+
+Welfare approvals and final disbursements will be confirmed centrally to maintain accountability.
+
+Question 22: Member information management
+Who should be allowed to update a member's personal details, such as phone number, address and next of kin?
+
+A. Chairman only.
+
+B. Secretary only.
+
+C. Any of the three officials.
+
+D. Members can request changes, but the Chairman must approve them.
+
+Which option do you prefer?
+
+A
+Confirmed
+The Chairman alone will have permission to update members' personal information, including:
+
+Full names.
+
+Phone numbers.
+
+Residential addresses.
+
+Next of kin.
+
+Membership status.
+
+All changes will be recorded in an audit trail showing who made the change and when.
+
+Question 23: Treasurer's financial permissions
+Should the Treasurer be allowed to:
+
+A. Record payments and expenses only.
+
+B. Record payments, expenses, issue receipts and generate reports.
+
+C. Record payments, expenses, issue receipts, generate reports and initiate welfare disbursements, subject to approval by all three officials.
+
+I recommend C, while retaining the rule that all three officials must approve every welfare claim before payment.
+
+Which option do you choose?
+
+C
+Confirmed
+The Treasurer will have the following permissions:
+
+Record M-Pesa and cash contributions.
+
+Record group expenditure.
+
+Generate and print receipts.
+
+Generate financial reports.
+
+Initiate welfare payments.
+
+Record disbursements after approval by all three officials.
+
+The system will maintain an audit trail of all financial transactions.
+
+Question 24: Chairman and Secretary permissions
+Should the Secretary be allowed to:
+
+A. Record incidents, maintain meeting minutes and manage correspondence only.
+
+B. Record incidents, verify supporting documents, maintain meeting minutes and generate reports.
+
+C. Have the same administrative permissions as the Chairman, except registering members and changing member details.
+
+I recommend B, with the Chairman retaining overall control.
+
+Which option do you choose?
+
+b
+Confirmed
+The Secretary will be allowed to:
+
+Record death and illness incidents.
+
+Verify and maintain supporting documents.
+
+Record hospital verification details.
+
+Maintain annual meeting minutes.
+
+Manage group correspondence.
+
+Generate reports.
+
+The Chairman retains overall administrative control, including member registration and updating member details.
+
+Question 25: Chairman's permissions
+Should the Chairman have full administrative control, including:
+
+Registering and deactivating members.
+
+Updating member information.
+
+Selecting hospital verification representatives.
+
+Reviewing and approving welfare claims.
+
+Approving payments together with the Secretary and Treasurer.
+
+Determining annual party contributions.
+
+Monitoring all financial transactions and reports.
+
+I recommend YES, with the important rule that welfare claims still require approval from all three officials.
+
+Do you agree?
+
+yes, the verified hospital representative to get a notification
+Confirmed
+The Chairman will have full administrative control, subject to the three-official approval rule for welfare claims.
+
+Hospital representative notification
+When an illness is reported:
+
+The Chairman selects one member to visit the hospital.
+
+The selected member receives an automatic in-app notification and SMS.
+
+The notification contains the affected member's name, hospital details and verification instructions.
+
+The representative confirms whether the member is admitted.
+
+The representative submits the verification report through the application.
+
+The Secretary and other officials can review the report.
+
+All three officials approve the claim before contributions are requested.
+
+The selected representative's name, notification date and verification status will be recorded.
+
+Question 26: Hospital verification report
+What information should the selected representative submit?
+
+A. Confirm whether the member is admitted and give the hospital name.
+
+B. Hospital name, admission confirmation, date of visit and verification remarks.
+
+C. All information in B, plus an optional hospital admission document or photograph as supporting evidence.
+
+I recommend C, while ensuring medical documents are only accessible to authorised officials. Which option do you prefer?
+
+c also include ksh 500 to be contributed by each member for preparedness of any occurrence of any crisis so as the affected member get the money first before the members contribute
+Confirmed
+We will include option C for hospital verification, together with a new and important feature: an Emergency Preparedness Fund.
+
+1. Hospital verification report
+The selected representative will submit:
+
+Hospital name.
+
+Confirmation that the member is admitted.
+
+Date of hospital visit.
+
+Verification remarks.
+
+Optional hospital admission document or photograph.
+
+The Chairman, Secretary and Treasurer will be able to review the verification report.
+
+2. New feature: Emergency Preparedness Fund
+This is an important addition because it ensures that a member receives assistance immediately without waiting for all 37 members to make their contributions.
+
+Initial Emergency Preparedness Fund
+
+KES 18,500
+37 members × KES 500 each
+
+Description
+
+Amount
+
+Each member contributes
+
+KES 500
+
+Total members
+
+37
+
+Initial reserve
+
+KES 18,500
+
+Death assistance
+
+KES 18,500
+
+Illness assistance
+
+KES 18,500
+
+How the fund will operate
+Each member contributes KES 500 towards the initial emergency reserve.
+
+The money is kept in a separate Emergency Preparedness Fund account.
+
+When a qualifying incident occurs and is approved, the affected member receives KES 18,500 from the reserve immediately.
+
+The system then requests KES 500 from each member to replenish the reserve.
+
+The reserve is restored to KES 18,500 after full collection.
+
+This will allow the group to provide immediate assistance.
+
+3. Question 27: Emergency reserve contribution
+Should the KES 500 preparedness contribution be:
+
+A. A one-time contribution by each member when the system starts, with the reserve replenished after every incident.
+
+B. An annual contribution of KES 500 per member.
+
+C. A one-time contribution, with additional contributions whenever officials decide the reserve needs increasing.
+
+I recommend A to establish a permanent emergency reserve that is replenished after every claim.
+
+a
+Confirmed – Option A
+The Emergency Preparedness Fund will operate as follows:
+
+1. Initial establishment
+Each of the 37 members contributes KES 500 once.
+
+Initial emergency reserve
+
+KES 18,500
+37 members × KES 500
+
+2. When an emergency occurs
+The affected member receives KES 18,500 from the reserve after approval.
+
+The system automatically requests KES 500 from every member.
+
+The money collected replenishes the reserve.
+
+The system tracks the reserve balance until it returns to KES 18,500.
+
+The initial KES 500 is a one-time startup contribution, not a recurring annual charge.
+
+Question 28: Multiple emergencies
+Suppose two members experience qualifying emergencies before the first emergency reserve has been replenished.
+
+How should the group handle this?
+
+A. Pay the first approved claim immediately and pay the second when sufficient funds are available.
+
+B. Collect contributions from members for the second incident and pay once the collection is sufficient.
+
+C. The three officials decide how to handle each situation.
+
+Which arrangement should we implement?
+
+a
+Confirmed – Option A
+The system will use a first-approved, first-paid arrangement when the emergency reserve cannot cover multiple claims.
+
+Multiple emergency management
+The first approved claim is paid immediately if sufficient funds are available.
+
+The second approved claim is placed in a pending-payment queue.
+
+The system displays the available reserve balance.
+
+Members are notified of the pending claim and required contributions.
+
+The second claim is paid when sufficient funds become available.
+
+All three officials must approve each claim.
+
+Question 29: Emergency reserve account management
+Where will the Emergency Preparedness Fund be kept?
+
+A. In the group's bank account.
+
+B. In the group's M-Pesa Paybill/Till account.
+
+C. In a separate bank account dedicated to welfare.
+
+D. In the existing group account, but tracked separately in the application.
+
+I recommend C because it helps protect emergency funds from being mixed with other group money.
+
+Which option do you prefer?
+
+d
+Confirmed – Option D
+The Emergency Preparedness Fund will be held in the group's existing account but maintained as a separate financial account within the application.
+
+The system will:
+
+Track the emergency reserve independently.
+
+Display the current reserve balance.
+
+Record all emergency payments.
+
+Track replenishment contributions.
+
+Prevent emergency funds from being classified as party or meeting funds.
+
+Generate an emergency fund statement.
+
+Question 30: Initial KES 500 contribution
+When should the 37 members pay the initial KES 500 Emergency Preparedness Fund contribution?
+
+A. Immediately when the system is launched.
+
+B. Within 7 days after the system is launched.
+
+C. Within 30 days after the system is launched.
+
+D. On a date determined by the Chairman.
+
+Which option do you prefer?
+
+c
+Confirmed – Option C
+The initial Emergency Preparedness Fund contribution will be collected within 30 days after the application is launched.
+
+Each member contributes KES 500.
+
+The Treasurer records payments.
+
+The system tracks members who have not paid.
+
+All members can view the collection progress.
+
+The target reserve is KES 18,500.
+
+Question 31: Application launch and administration
+How should we handle the initial registration of the 37 existing members?
+
+A. The Chairman enters all 37 members' details into the system.
+
+B. Members register themselves, then the Chairman approves their accounts.
+
+C. The Chairman imports an Excel list containing all 37 members.
+
+I recommend A if the Chairman already has the membership register. Which option do you prefer?
+
+c
+Confirmed – Option C
+The Chairman will import the 37 existing members using an Excel spreadsheet.
+
+Member import process
+The Excel template will contain:
+
+Field
+
+Description
+
+Membership number
+
+Unique member ID
+
+Full name
+
+Member's official name
+
+Phone number
+
+Login username
+
+Residential address
+
+Member's location
+
+Next of kin
+
+Emergency contact
+
+Membership status
+
+Active or inactive
+
+After importing:
+
+The system checks for duplicate phone numbers.
+
+Each member receives a login account.
+
+The Chairman can review and correct records.
+
+The system tracks the initial KES 500 emergency fund contribution.
+
+Question 32: System language
+Which language should the application use?
+
+A. English only.
+
+B. Kiswahili only.
+
+C. Both English and Kiswahili, with members able to switch languages.
+
+Which option do you prefer?
+
+a, remove residential address since all members know each other and can be able to trace
+Confirmed
+Two updates have been made.
+
+1. Application language
+The ENDARASHA UNITED GROUP Welfare Management System will use English only.
+
+2. Updated Excel member registration template
+Residential address has been removed.
+
+Field
+
+Description
+
+Membership number
+
+Unique member ID
+
+Full name
+
+Member's official name
+
+Phone number
+
+Login username
+
+Next of kin
+
+Emergency contact
+
+Membership status
+
+Active or inactive
+
+The Chairman will import the 37 members using this template.
+
+Question 33: Member identification
+Should each member have a unique membership number automatically generated by the system?
+
+For example:
+
+EUG001
+
+EUG002
+
+EUG003
+
+...
+
+EUG037
+
+A. Yes, generate membership numbers automatically.
+
+B. No, use existing membership numbers.
+
+Which option do you prefer?
+
+a
+Confirmed
+The system will automatically generate unique membership numbers:
+
+EUG001
+
+EUG002
+
+EUG003
+
+Continuing up to EUG037.
+
+New members will receive the next available number.
+
+Question 34: Payment receipts
+Should the system automatically generate a receipt whenever a member pays a contribution?
+
+A. Yes, generate a digital receipt that the member can view and download.
+
+B. Yes, generate a digital receipt and send it by SMS.
+
+C. Both A and B.
+
+D. No, only the Treasurer should maintain payment records.
+
+My recommendation is C for better accountability. Which option do you prefer?
+
+c
+Confirmed
+The system will automatically generate a receipt for every payment.
+
+Each receipt will include:
+
+ENDARASHA UNITED GROUP name.
+
+Receipt number.
+
+Member's name and membership number.
+
+Amount paid.
+
+Payment purpose.
+
+Payment date.
+
+Payment method.
+
+M-Pesa transaction reference, where applicable.
+
+Members can download receipts and receive payment confirmations by SMS.
+
+Question 35: M-Pesa integration
+How would you like members to pay through M-Pesa?
+
+A. Paybill number with account number.
+
+B. Till number.
+
+C. STK Push – the member enters their phone number, receives an M-Pesa payment prompt and enters their PIN.
+
+D. Both Paybill and STK Push.
+
+I recommend C initially because it simplifies payment and automatic transaction recording.
+
+Which option do you prefer?
+
+initially to send to treasurer no before the group establish paybill no
+Understood. We will initially use manual M-Pesa payment confirmation to the Treasurer, without requiring a group Paybill number.
+
+Initial payment process
+A member sends money to the Treasurer's M-Pesa number.
+
+The member submits the M-Pesa transaction code through the application.
+
+The Treasurer verifies the transaction.
+
+The Treasurer confirms and records the payment.
+
+The system generates a receipt.
+
+The member receives an SMS confirmation.
+
+All members can see the updated contribution status.
+
+Later, when the group establishes its Paybill number, we can integrate automatic M-Pesa payments.
+
+Question 36: Treasurer's M-Pesa details
+Should the Treasurer's M-Pesa phone number be:
+
+A. Displayed to all members whenever a contribution is requested.
+
+B. Displayed only when members select the payment option.
+
+C. Stored privately in the system and visible only to the Chairman and Secretary.
+
+I recommend B for convenient payments.
+
+b
+Confirmed
+The Treasurer's M-Pesa number will be displayed only when a member selects the payment option.
+
+This will work as follows:
+
+Member selects the contribution to pay.
+
+The system displays the Treasurer's M-Pesa number.
+
+Member sends the money.
+
+Member enters the M-Pesa transaction code.
+
+Treasurer verifies and confirms payment.
+
+A digital receipt is generated.
+
+Question 37: Final system setup
+Before building the Android application, I need the following initial administrative details:
+
+Chairman's full name.
+
+Secretary's full name.
+
+Treasurer's full name.
+
+Treasurer's M-Pesa phone number.
+
+Preferred common initial login password.
+
+You can provide these details later if you prefer. For security, I recommend a temporary common password that every member must change on first login.
+
+We are now close to completing the requirements for the ENDARASHA UNITED GROUP Welfare Management System.
+
+Bernard Mwangi 2.Daniel Mathenge 3.Isaac Chege 4.0720402136 5.123456
+Thank you. The initial administrative details for ENDARASHA UNITED GROUP are now established.
+
+1. Management officials
+Position
+
+Full name
+
+Chairman
+
+Bernard Mwangi
+
+Secretary
+
+Daniel Mathenge
+
+Treasurer
+
+Isaac Chege
+
+2. Treasurer's payment details
+M-Pesa number: Provided.
+
+Payment method: Manual M-Pesa confirmation and cash recording.
+
+The number will appear when members select the payment option.
+
+3. Initial login credentials
+Username: Each member's registered phone number.
+
+Initial password: The common temporary password you supplied.
+
+Security: Every member must change the temporary password upon first login.
+
+I recommend not sharing the common password in group notifications or receipts.
+
+4. Application development configuration
+ENDARASHA UNITED GROUP
+WELFARE MANAGEMENT SYSTEM
+
+Members
+
+37
+
+Welfare contribution
+
+KES 500
+
+Initial emergency reserve
+
+KES 18,500
+
+Death assistance
+
+KES 18,500
+
+Illness assistance
+
+KES 18,500
+
+Platform
+
+Android
+
+Language
+
+English
+
+5. One final technical question
+How would you like members to install the Android application?
+
+A. Download an APK file and install it directly on their phones.
+
+B. Publish it on Google Play Store.
+
+C. Start with an APK, then publish it on Google Play Store later.
+
+I recommend C. It allows us to test the application with the 37 members before public release.
+
+This might also interest you.
+
+
+
+c
+Confirmed – Option C
+We will develop the ENDARASHA UNITED GROUP Welfare Management System in two stages.
+
+Stage 1: Android APK
+Build the Android application.
+
+Install and test with the 37 members.
+
+Test welfare reporting, approvals and payments.
+
+Test SMS and in-app notifications.
+
+Test offline operation and synchronisation.
+
+Correct any problems identified during testing.
+
+Stage 2: Google Play Store
+Prepare the application for publication.
+
+Complete Google Play Store registration and requirements.
+
+Publish the application for easier installation and updates.
+
+Next step: Preparing the 37 members
+The Chairman will import the existing members using Excel.
+
+Do you already have an Excel list containing the 37 members' names and phone numbers?
+
+If you have one, you can upload it here. Otherwise, I can prepare an Excel registration template for you.
+
+prepare a template, one other important committee members are 1. vice chairperson- Regina Kibe 2. vice secretary- Ann joshua 3.Discpline master- Augustine Ndiritu and also the by laws to be included in the app
+I have prepared the Excel registration template and updated the proposed committee structure for the ENDARASHA UNITED GROUP Welfare Management System.
+
+1. Member registration template
+Endarasha United Group – Member Register
+
+Excel workbook · 37 blank member records
+
+Ready
+The workbook contains:
+
+Membership number (automatically assigned by the application).
+
+Full name.
+
+Phone number.
+
+Next of kin.
+
+Membership status.
+
+2. Updated management committee
+The application will recognise six committee positions.
+
+Position
+
+Name
+
+Chairman
+
+Bernard Mwangi
+
+Vice Chairperson
+
+Regina Kibe
+
+Secretary
+
+Daniel Mathenge
+
+Vice Secretary
+
+Ann Joshua
+
+Treasurer
+
+Isaac Chege
+
+Discipline Master
+
+Augustine Ndiritu
+
+The three principal officials (Chairman, Secretary and Treasurer) retain the responsibility of approving welfare claims.
+
+3. Group by-laws module
+I propose including a dedicated Group Constitution and By-laws section in the Android application.
+
+The initial by-laws will cover:
+
+Article 1: Membership
+
+The group initially has 37 members.
+
+Every member must be registered.
+
+The Chairman manages member registration.
+
+Members must maintain active membership to qualify for assistance.
+
+Article 2: Welfare contributions
+
+Every member contributes KES 500 per approved incident.
+
+Death assistance covers parents, spouse and children.
+
+Illness assistance applies when a member is hospitalised and the admission is physically verified.
+
+Two members must confirm a death claim.
+
+For illness, the Chairman appoints one member to visit the hospital.
+
+Article 3: Emergency preparedness
+
+Every member makes a one-time KES 500 initial contribution.
+
+The target emergency reserve is KES 18,500.
+
+Approved claims are paid from the reserve.
+
+Members subsequently contribute KES 500 each to replenish it.
+
+The first approved claim is paid first when funds are insufficient for multiple claims.
+
+Article 4: Burial representation
+
+Two members represent the group at a burial.
+
+Their transport expenses are determined by officials and shared equally among members.
+
+Article 5: Annual meeting and party
+
+The annual meeting and end-of-year party take place together.
+
+They share one financial account.
+
+The three officials determine the annual contribution directly.
+
+Article 6: Leadership and accountability
+
+All three principal officials approve welfare claims.
+
+The Treasurer maintains financial records.
+
+The Secretary maintains minutes and incident records.
+
+The Chairman controls registration and member information.
+
+All financial transactions must be recorded.
+
+Article 7: Financial transparency
+
+All members can view group contributions, welfare cases, collections and expenditure.
+
+Financial reports are generated daily and annually.
+
+Former members' historical records are retained and accessible only to officials.
+
+4. Additional features for the by-laws section
+The application should also allow:
+
+Officials to upload the signed group constitution.
+
+Members to read the by-laws.
+
+Members to acknowledge that they have read the by-laws.
+
+Recording of amendments and dates of approval.
+
+Keeping previous versions for reference.
+
+5. One important question before finalising the by-laws
+Does ENDARASHA UNITED GROUP already have an existing written constitution or by-laws?
+
+A. Yes, we have a written constitution which I will upload.
+
+B. No, prepare a complete constitution and by-laws using the requirements we have agreed upon.
+
+C. We have some existing rules, but they need to be improved and formalised.
+
+This will help ensure that the application's rules reflect the group's actual governing agreement.
+
+a
+Excellent. We will use your group's existing written constitution as the authoritative document.
+
+Please upload the constitution or existing by-laws here (PDF, Word document, or clear photographs).
+
+Once uploaded, I will:
+
+Review the existing constitution.
+
+Extract all membership, welfare, leadership and financial rules.
+
+Incorporate the agreed death and hospitalisation assistance rules.
+
+Include the Emergency Preparedness Fund.
+
+Include the annual meeting and party arrangements.
+
+Identify any contradictions between the existing constitution and the new system requirements.
+
+Organise the by-laws into a readable section within the Android application.
+
+Important: I will preserve the existing constitution and distinguish its original provisions from any proposed amendments requiring members' approval.

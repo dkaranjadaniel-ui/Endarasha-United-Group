@@ -1,0 +1,6 @@
+{
+  "name": "ENDARASHA UNITED GROUP — Welfare Management System",
+  "description": "Group welfare, emergency preparedness reserve, member contributions, hospital verification, AGM & end-of-year party fund, and constitution management system for Endarasha United Group.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
