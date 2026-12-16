@@ -1,4 +1,5 @@
 import type { Member, OfflineQueueItem, SystemState } from '../types';
+import { handleLocalApiRequest } from './localBackend';
 
 const TOKEN_KEY = 'eug_auth_token';
 const CACHE_STATE_KEY = 'eug_cached_state';
@@ -74,6 +75,10 @@ export async function apiRequest<T>(
   options: RequestInit = {}
 ): Promise<T> {
   const token = getStoredToken();
+  if (token && token.startsWith('local:')) {
+    return handleLocalApiRequest<T>(path, options, token);
+  }
+
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
     ...(options.headers as Record<string, string> | undefined),
@@ -81,11 +86,27 @@ export async function apiRequest<T>(
   if (token) {
     headers.Authorization = `Bearer ${token}`;
   }
-  const response = await fetch(path, {
-    ...options,
-    headers,
-  });
-  const data = (await response.json().catch(() => ({}))) as T & { error?: string };
+
+  let response: Response;
+  try {
+    response = await fetch(path, {
+      ...options,
+      headers,
+    });
+  } catch {
+    return handleLocalApiRequest<T>(path, options, token);
+  }
+
+  const contentType = response.headers.get('content-type') || '';
+  const data = contentType.includes('application/json')
+    ? ((await response.json().catch(() => ({}))) as T & { error?: string })
+    : ({} as T & { error?: string });
+
+  // When hosted on static CDNs like Netlify, /api/* returns HTML 404 without JSON { error }
+  if (response.status === 404 && !data.error) {
+    return handleLocalApiRequest<T>(path, options, token);
+  }
+
   if (!response.ok) {
     throw new Error(data.error || `Request failed (${response.status})`);
   }
