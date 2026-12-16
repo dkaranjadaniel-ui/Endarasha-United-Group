@@ -54,7 +54,7 @@ const INITIAL_ROSTER: Array<{
   phone: string;
   role: CommitteeRole;
 }> = [
-  { num: 'EUG001', name: 'Augustine Ndiritu', phone: '0720250189', role: 'Coordinator/Whip' },
+  { num: 'EUG001', name: 'Agostine Ndiritu', phone: '0720250189', role: 'Coordinator/Whip' },
   { num: 'EUG002', name: 'Alice Wakagwa', phone: '0706583520', role: 'Member' },
   { num: 'EUG003', name: 'Agnes Ndungu', phone: '0724808303', role: 'Member' },
   { num: 'EUG004', name: 'Ann Gakuo', phone: '0706327828', role: 'Member' },
@@ -432,7 +432,7 @@ export function createInitialDatabase(): DatabaseSchema {
       deathDate: '2026-12-05',
       confirmingMember1: 'Ann Kamaku (EUG006)',
       confirmingMember2: 'Mary Gitahi (EUG025)',
-      burialRepresentatives: ['Regina Kibe (EUG033)', 'Augustine Ndiritu (EUG001)'],
+      burialRepresentatives: ['Regina Kibe (EUG033)', 'Agostine Ndiritu (EUG001)'],
       burialTransportTotal: 3700,
       burialLocation: 'Endarasha, Nyeri County',
       approvals: {
@@ -464,7 +464,7 @@ export function createInitialDatabase(): DatabaseSchema {
       admissionDate: '2026-12-12',
       illnessSummary: 'Admitted to Ward 4 (Inpatient Surgical Unit) following acute appendicitis.',
       assignedVerifierId: 'eug001',
-      assignedVerifierName: 'Augustine Ndiritu',
+      assignedVerifierName: 'Agostine Ndiritu',
       assignedAt: '2026-12-13T12:00:00.000Z',
       verificationReport: {
         visitedAt: '2026-12-13',
@@ -473,7 +473,7 @@ export function createInitialDatabase(): DatabaseSchema {
         remarks: 'Visited Pauline Wanjiku at 3:15 PM. Confirmed active inpatient admission with attending nurse and reviewed admission card.',
         documentName: 'admission_slip_eug030.pdf',
         submittedById: 'eug001',
-        submittedByName: 'Augustine Ndiritu',
+        submittedByName: 'Agostine Ndiritu',
         submittedAt: '2026-12-13T15:45:00.000Z',
       },
       approvals: {
@@ -490,7 +490,7 @@ export function createInitialDatabase(): DatabaseSchema {
       id: 'exp-001',
       fund: 'Welfare Fund',
       category: 'Burial Representation Transport',
-      description: 'Return transport facilitation for Regina Kibe & Augustine Ndiritu to Endarasha burial (WEL-2026-001)',
+      description: 'Return transport facilitation for Regina Kibe & Agostine Ndiritu to Endarasha burial (WEL-2026-001)',
       amount: 3800,
       date: '2026-12-07',
       recordedBy: 'Isaac Chege',
@@ -553,7 +553,7 @@ export function createInitialDatabase(): DatabaseSchema {
       category: 'Verification',
       title: 'Hospital Verification Submitted — Case WEL-2026-002',
       message:
-        'Augustine Ndiritu (EUG001) confirmed inpatient admission of Pauline Wanjiku (EUG030) at Nyeri County Referral Hospital. Chairman & Secretary have approved; awaiting Treasurer final approval.',
+        'Agostine Ndiritu (EUG001) confirmed inpatient admission of Pauline Wanjiku (EUG030) at Nyeri County Referral Hospital. Chairman & Secretary have approved; awaiting Treasurer final approval.',
       createdAt: '2026-12-14T09:15:00.000Z',
       targetMemberId: 'eug018',
       smsRecipientsCount: activeCount,
@@ -611,12 +611,12 @@ export function createInitialDatabase(): DatabaseSchema {
       actorName: 'Benard Kariuki',
       actorRole: 'Chairman',
       action: 'Hospital Verifier Appointed',
-      details: 'Selected Augustine Ndiritu (EUG001) to physically verify hospitalisation for Case WEL-2026-002.',
+      details: 'Selected Agostine Ndiritu (EUG001) to physically verify hospitalisation for Case WEL-2026-002.',
     },
   ];
 
   return {
-    schemaVersion: 7,
+    schemaVersion: 8,
     groupName: 'ENDARASHA UNITED GROUP',
     treasurerMpesaNumber: '0720402136',
     treasurerName: 'Isaac Chege',

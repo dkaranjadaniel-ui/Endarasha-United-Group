@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Eye, EyeOff, Lock, Phone, ShieldCheck } from 'lucide-react';
+import { Phone, ShieldCheck } from 'lucide-react';
 import { apiRequest } from '../lib/api';
 import type { Member } from '../types';
 
@@ -12,7 +12,7 @@ const QUICK_ACCOUNTS = [
   { label: 'Daniel Mathenge', role: 'Secretary', phone: '0723296780' },
   { label: 'Isaac Chege', role: 'Treasurer', phone: '0720402136' },
   { label: 'Regina Kibe', role: 'Vice Chairperson', phone: '0724042749' },
-  { label: 'Augustine Ndiritu', role: 'Coordinator/Whip', phone: '0720250189' },
+  { label: 'Agostine Ndiritu', role: 'Coordinator/Whip', phone: '0720250189' },
   { label: 'Ann Kamaku', role: 'Coordinator/Whip', phone: '0721163230' },
   { label: 'Paul Njoroge', role: 'Member (EUG029)', phone: '0711822067' },
   { label: 'Timothy Kabatha', role: 'Member (EUG036 · Unpaid)', phone: '0721677638' },
@@ -20,8 +20,6 @@ const QUICK_ACCOUNTS = [
 
 export function LoginScreen({ onAuthenticated }: LoginScreenProps) {
   const [phoneNumber, setPhoneNumber] = useState('0725488636');
-  const [password, setPassword] = useState('123456');
-  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -32,7 +30,7 @@ export function LoginScreen({ onAuthenticated }: LoginScreenProps) {
     try {
       const res = await apiRequest<{ token: string; member: Member }>('/api/auth/login', {
         method: 'POST',
-        body: JSON.stringify({ phoneNumber, password }),
+        body: JSON.stringify({ phoneNumber }),
       });
       onAuthenticated(res.token, res.member);
     } catch (err) {
@@ -133,14 +131,13 @@ export function LoginScreen({ onAuthenticated }: LoginScreenProps) {
         <div className="w-full max-w-md bg-white border border-blue-200/30 shadow-[0_20px_50px_rgba(2,24,68,0.35)] rounded-2xl p-6 sm:p-8">
           <h2 className="text-xl font-semibold text-slate-900">Member Sign In</h2>
           <p className="mt-1 text-sm text-slate-500">
-            Use your registered phone number and the shared group password{' '}
-            <span className="font-mono text-slate-800 font-medium">123456</span>.
+            Enter your registered mobile phone number to sign in directly.
           </p>
 
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
             <div>
               <label htmlFor="phoneNumber" className="block text-xs font-medium text-slate-700 mb-1.5">
-                Registered Phone Number
+                Registered Mobile Number
               </label>
               <div className="relative">
                 <Phone className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -153,31 +150,6 @@ export function LoginScreen({ onAuthenticated }: LoginScreenProps) {
                   placeholder="07XXXXXXXX"
                   className="w-full pl-9 pr-3 py-2.5 text-sm font-mono bg-white border border-slate-300 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-800/20 focus:border-blue-800"
                 />
-              </div>
-            </div>
-
-            <div>
-              <label htmlFor="password" className="block text-xs font-medium text-slate-700 mb-1.5">
-                Password
-              </label>
-              <div className="relative">
-                <Lock className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                <input
-                  id="password"
-                  type={showPassword ? 'text' : 'password'}
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="w-full pl-9 pr-10 py-2.5 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-800/20 focus:border-blue-800"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword((v) => !v)}
-                  aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700"
-                >
-                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                </button>
               </div>
             </div>
 
@@ -196,10 +168,10 @@ export function LoginScreen({ onAuthenticated }: LoginScreenProps) {
             </button>
           </form>
 
-          {/* Quick Role Switcher for Testing */}
+          {/* Quick Role Switcher */}
           <div className="mt-7 pt-5 border-t border-slate-200">
             <p className="text-xs font-medium text-slate-700 mb-2.5">
-              Quick Fill Member Credentials (Default password: 123456)
+              Quick Select Registered Mobile Number
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
               {QUICK_ACCOUNTS.map((acc) => (
@@ -208,7 +180,6 @@ export function LoginScreen({ onAuthenticated }: LoginScreenProps) {
                   type="button"
                   onClick={() => {
                     setPhoneNumber(acc.phone);
-                    setPassword('123456');
                     setError('');
                   }}
                   className={`text-left px-2.5 py-2 rounded-lg border text-xs transition-colors cursor-pointer ${

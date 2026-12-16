@@ -4,7 +4,7 @@ import path from 'node:path';
 import dotenv from 'dotenv';
 import express, { type NextFunction, type Request, type Response } from 'express';
 import { createServer as createViteServer } from 'vite';
-import { hashPassword, verifyPassword, type StoredMember } from './server/seed';
+import { hashPassword, type StoredMember } from './server/seed';
 import {
   buildClientState,
   computeBalances,
@@ -251,27 +251,22 @@ async function startServer() {
     next();
   };
 
-  // --- PUBLIC AUTH ROUTES ---
+  // --- PUBLIC AUTH ROUTES (MOBILE NUMBER ONLY) ---
   app.post('/api/auth/login', (req: Request, res: Response) => {
-    const { phoneNumber, password } = req.body as { phoneNumber?: string; password?: string };
+    const { phoneNumber } = req.body as { phoneNumber?: string };
     const cleanPhone = normalizePhone(String(phoneNumber || ''));
-    const cleanPass = String(password || '');
-    if (!cleanPhone || !cleanPass) {
-      res.status(400).json({ error: 'Phone number and password are required.' });
+    if (!cleanPhone) {
+      res.status(400).json({ error: 'Registered mobile number is required.' });
       return;
     }
     const db = loadDatabase();
     const member = db.members.find((m) => normalizePhone(m.phoneNumber) === cleanPhone);
     if (!member) {
-      res.status(401).json({ error: 'Invalid phone number or password.' });
+      res.status(401).json({ error: 'Mobile number not found in the active register.' });
       return;
     }
     if (member.status !== 'Active') {
       res.status(403).json({ error: 'Your membership is inactive. Please contact the Chairman.' });
-      return;
-    }
-    if (!verifyPassword(cleanPass, member.passwordSalt, member.passwordHash)) {
-      res.status(401).json({ error: 'Invalid phone number or password.' });
       return;
     }
     const token = signToken(member.id);
@@ -279,35 +274,6 @@ async function startServer() {
       token,
       member: stripMemberSecrets(member),
     });
-  });
-
-  app.post('/api/auth/change-password', authenticate, (req: AuthedRequest, res: Response) => {
-    const { currentPassword, newPassword } = req.body as {
-      currentPassword?: string;
-      newPassword?: string;
-    };
-    const member = req.member!;
-    if (!newPassword || newPassword.length < 6) {
-      res.status(400).json({ error: 'New password must be at least 6 characters.' });
-      return;
-    }
-    if (newPassword === '123456') {
-      res.status(400).json({ error: 'Please choose a personal password different from the default temporary password.' });
-      return;
-    }
-    if (!verifyPassword(String(currentPassword || ''), member.passwordSalt, member.passwordHash)) {
-      res.status(400).json({ error: 'Current password is incorrect.' });
-      return;
-    }
-    const db = loadDatabase();
-    const target = db.members.find((m) => m.id === member.id)!;
-    const { salt, hash } = hashPassword(newPassword);
-    target.passwordSalt = salt;
-    target.passwordHash = hash;
-    target.mustChangePassword = false;
-    addAudit(db, target, 'Password Changed', 'Member updated initial password to a personal password.');
-    saveDatabase(db);
-    res.json({ member: stripMemberSecrets(target) });
   });
 
   // --- AUTHENTICATED STATE & PAYMENT DETAILS ---

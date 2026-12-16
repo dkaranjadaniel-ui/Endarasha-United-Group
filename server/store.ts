@@ -17,7 +17,7 @@ export function loadDatabase(): DatabaseSchema {
     try {
       const raw = fs.readFileSync(DB_FILE, 'utf8');
       const parsed = JSON.parse(raw) as DatabaseSchema;
-      if ((parsed.schemaVersion || 1) >= 7) {
+      if ((parsed.schemaVersion || 1) >= 8) {
         cachedDb = parsed;
         return cachedDb;
       }

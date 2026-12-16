@@ -430,8 +430,8 @@ export function MembersTab({ state, currentUser, onStateUpdate }: MembersTabProp
             </div>
             <form onSubmit={handleRegisterMember} className="mt-4 space-y-4">
               <p className="text-xs text-slate-500">
-                Membership number (next sequential EUG ID) and default group password (123456) are assigned
-                automatically. Residential address is omitted per group policy.
+                Membership number (next sequential EUG ID) is assigned automatically. Members sign in using their
+                registered mobile number only.
               </p>
               <div>
                 <label className="block text-xs font-medium text-slate-700 mb-1">Full Name</label>

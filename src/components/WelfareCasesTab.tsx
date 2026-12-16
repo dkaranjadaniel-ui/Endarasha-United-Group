@@ -59,7 +59,7 @@ export function WelfareCasesTab({
   // Burial Transport & Rep Modal on Death Approval
   const [deathApproveCase, setDeathApproveCase] = useState<WelfareCase | null>(null);
   const [burialRep1, setBurialRep1] = useState('Regina Kibe (EUG033)');
-  const [burialRep2, setBurialRep2] = useState('Augustine Ndiritu (EUG001)');
+  const [burialRep2, setBurialRep2] = useState('Agostine Ndiritu (EUG001)');
   const [burialTransportTotal, setBurialTransportTotal] = useState('3700');
 
   const handleReportSubmit = async (e: FormEvent) => {
