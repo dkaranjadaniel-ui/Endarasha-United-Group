@@ -374,6 +374,7 @@ export default function App() {
                     setActiveView('welfare');
                     setReportModalOpen(true);
                   }}
+                  onStateUpdate={(next) => handleStateUpdate(next)}
                 />
               )}
 

@@ -9,6 +9,8 @@ import type {
   ExpenseRecord,
   Member,
   NotificationItem,
+  ReserveAdjustment,
+  ReserveAdjustmentMode,
   SystemState,
   WelfareCase,
 } from '../types';
@@ -25,6 +27,7 @@ interface LocalDatabase {
   payments: ContributionPayment[];
   cases: WelfareCase[];
   expenses: ExpenseRecord[];
+  reserveAdjustments?: ReserveAdjustment[];
   agmRecords: AgmRecord[];
   notifications: NotificationItem[];
   bylaws: BylawsState;
@@ -564,6 +567,7 @@ function createSeedDatabase(): LocalDatabase {
     payments,
     cases,
     expenses,
+    reserveAdjustments: [],
     agmRecords,
     notifications,
     bylaws,
@@ -618,8 +622,9 @@ function computeLocalBalances(db: LocalDatabase) {
     if (e.fund === 'Welfare Fund') welExp += e.amount;
     else agmExp += e.amount;
   }
+  const reserveAdjustmentDelta = (db.reserveAdjustments || []).reduce((sum, r) => sum + r.amount, 0);
   return {
-    emergencyReserveBalance: emergencyIn - disbursed,
+    emergencyReserveBalance: emergencyIn - disbursed + reserveAdjustmentDelta,
     burialTransportBalance: burialIn - welExp,
     agmPartyFundBalance: agmIn - agmExp,
   };
@@ -652,6 +657,7 @@ function buildLocalClientState(db: LocalDatabase, viewer: Member): SystemState {
     payments: visiblePayments,
     cases: visibleCases,
     expenses: db.expenses,
+    reserveAdjustments: db.reserveAdjustments || [],
     agmRecords: db.agmRecords,
     notifications: db.notifications,
     bylaws: db.bylaws,
@@ -1022,13 +1028,50 @@ export async function handleLocalApiRequest<T>(
     if (actor.role !== 'Treasurer') throw new Error('Only the Treasurer can confirm payments.');
     const payment = db.payments.find((p) => p.id === body.paymentId);
     if (!payment) throw new Error('Payment record not found.');
+    if (payment.status === 'Paid') {
+      return { payment, state: buildLocalClientState(db, actor), deduplicated: true } as T;
+    }
+    const nowIso = new Date().toISOString();
     const paidCount = db.payments.filter((p) => p.status === 'Paid').length;
     payment.status = 'Paid';
     payment.amountPaid = payment.amountDue;
     payment.method = (body.method as 'M-Pesa' | 'Cash') || payment.method || 'Cash';
-    payment.verifiedAt = new Date().toISOString();
+    if (payment.method === 'M-Pesa') {
+      payment.mpesaCode = String(body.mpesaCode || payment.mpesaCode || 'MPESA-CONF')
+        .trim()
+        .toUpperCase();
+    } else {
+      payment.mpesaCode = undefined;
+    }
+    payment.submittedAt = payment.submittedAt || nowIso;
+    payment.verifiedAt = nowIso;
     payment.verifiedBy = actor.fullName;
     payment.receiptNumber = `EUG-RCP-${new Date().getFullYear()}-${String(1000 + paidCount + 1)}`;
+
+    const callPayments = db.payments.filter((p) => p.callId === payment.callId);
+    const parentCall = db.calls.find((c) => c.id === payment.callId);
+    if (parentCall && callPayments.every((p) => p.status === 'Paid')) {
+      parentCall.status = 'Completed';
+    }
+
+    addLocalAudit(
+      db,
+      actor,
+      'Payment Confirmed & Receipt Issued',
+      `Confirmed KES ${payment.amountPaid} (${payment.method}${payment.mpesaCode ? ` · ${payment.mpesaCode}` : ''}) from ${payment.memberName} (${payment.membershipNumber}). Receipt ${payment.receiptNumber}.`
+    );
+
+    db.notifications.unshift({
+      id: `notif-${Date.now()}`,
+      category: 'Payment',
+      title: `Payment Receipt ${payment.receiptNumber} — ${payment.memberName}`,
+      message: `Treasurer ${actor.fullName} confirmed KES ${payment.amountPaid.toLocaleString()} via ${payment.method}${payment.mpesaCode ? ` (${payment.mpesaCode})` : ''} for ${parentCall?.title || 'Contribution'}.`,
+      createdAt: nowIso,
+      targetMemberId: payment.memberId,
+      smsRecipientsCount: 1,
+      smsPreview: `ENDARASHA UNITED RECEIPT ${payment.receiptNumber}: Confirmed KES ${payment.amountPaid} from ${payment.memberName} (${payment.membershipNumber}).`,
+    });
+
     saveLocalDb(db);
     return { payment, state: buildLocalClientState(db, actor) } as T;
   }
@@ -1048,6 +1091,82 @@ export async function handleLocalApiRequest<T>(
     db.expenses.unshift(expense);
     saveLocalDb(db);
     return { expense, state: buildLocalClientState(db, actor) } as T;
+  }
+
+  if (path === '/api/reserve' && method === 'POST') {
+    if (actor.role !== 'Treasurer') {
+      throw new Error('Only the Treasurer (Isaac Chege) can record or edit the Emergency Preparedness Reserve.');
+    }
+    const mode = body.mode as ReserveAdjustmentMode;
+    const validModes: ReserveAdjustmentMode[] = ['Add', 'Deduct', 'Set Balance'];
+    if (!validModes.includes(mode)) {
+      throw new Error('Adjustment mode must be Add, Deduct, or Set Balance.');
+    }
+    const numericAmount = Number(body.amount);
+    if (!Number.isFinite(numericAmount) || (mode === 'Set Balance' ? numericAmount < 0 : numericAmount <= 0)) {
+      throw new Error(
+        mode === 'Set Balance'
+          ? 'New Emergency Reserve balance must be KES 0 or greater.'
+          : 'Amount must be greater than KES 0.'
+      );
+    }
+    const reason = String(body.reason || '').trim();
+    if (!reason) {
+      throw new Error('A clear reason or reference note is required.');
+    }
+    db.reserveAdjustments = db.reserveAdjustments || [];
+    const previousBalance = computeLocalBalances(db).emergencyReserveBalance;
+    const roundedInput = Math.round(numericAmount);
+    let delta = 0;
+    if (mode === 'Add') delta = roundedInput;
+    else if (mode === 'Deduct') delta = -roundedInput;
+    else delta = roundedInput - previousBalance;
+
+    const newBalance = previousBalance + delta;
+    if (newBalance < 0) {
+      throw new Error(
+        `Cannot deduct KES ${roundedInput.toLocaleString()} when current Emergency Reserve is KES ${previousBalance.toLocaleString()}.`
+      );
+    }
+
+    const nowIso = new Date().toISOString();
+    const adjustment: ReserveAdjustment = {
+      id: `res-${Date.now()}`,
+      mode,
+      amount: delta,
+      previousBalance,
+      newBalance,
+      reason,
+      date: String(body.date || nowIso.slice(0, 10)),
+      recordedBy: actor.fullName,
+      createdAt: nowIso,
+      reference: `RES-${new Date().getFullYear()}-${String(db.reserveAdjustments.length + 1).padStart(3, '0')}`,
+    };
+    db.reserveAdjustments.unshift(adjustment);
+    const deltaLabel = delta >= 0 ? `+KES ${delta.toLocaleString()}` : `-KES ${Math.abs(delta).toLocaleString()}`;
+    addLocalAudit(
+      db,
+      actor,
+      mode === 'Set Balance' ? 'Emergency Reserve Edited' : 'Emergency Reserve Recorded',
+      `${mode}: KES ${previousBalance.toLocaleString()} -> KES ${newBalance.toLocaleString()} (${deltaLabel}). Reason: ${reason} (${adjustment.reference}).`
+    );
+
+    const queued = db.cases
+      .filter((c) => c.status === 'Approved - Queued')
+      .sort((a, b) => (a.approvedAt || a.reportedAt).localeCompare(b.approvedAt || b.reportedAt));
+    for (const qCase of queued) {
+      if (computeLocalBalances(db).emergencyReserveBalance >= qCase.benefitAmount) {
+        qCase.status = 'Approved - Disbursed';
+        qCase.disbursedAt = nowIso;
+        qCase.disbursedBy = actor.fullName;
+        qCase.disbursementRef = `EUG-DISB-${new Date().getFullYear()}-${String(db.cases.length).padStart(3, '0')}`;
+      } else {
+        break;
+      }
+    }
+
+    saveLocalDb(db);
+    return { adjustment, state: buildLocalClientState(db, actor) } as T;
   }
 
   if (path === '/api/agm/create' && method === 'POST') {

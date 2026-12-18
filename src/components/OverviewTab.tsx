@@ -1,6 +1,8 @@
-import { ArrowRight, Bell, CheckCircle2, Clock, ShieldCheck, Wallet } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowRight, Bell, CheckCircle2, Clock, Pencil, ShieldCheck, Wallet } from 'lucide-react';
 import { formatDateShort, formatDateTime, formatKes } from '../lib/api';
 import type { ContributionPayment, Member, SystemState } from '../types';
+import { ReserveModal } from './ReserveModal';
 
 export type NavTab =
   | 'overview'
@@ -17,6 +19,7 @@ interface OverviewTabProps {
   onNavigate: (tab: NavTab) => void;
   onOpenPayModal: (payment: ContributionPayment) => void;
   onOpenReportCase: () => void;
+  onStateUpdate: (next: SystemState) => void;
 }
 
 export function OverviewTab({
@@ -25,7 +28,9 @@ export function OverviewTab({
   onNavigate,
   onOpenPayModal,
   onOpenReportCase,
+  onStateUpdate,
 }: OverviewTabProps) {
+  const [reserveModalOpen, setReserveModalOpen] = useState(false);
   const activeMembers = state.members.filter((m) => m.status === 'Active');
   const myUnpaid = state.payments.filter((p) => p.memberId === currentUser.id && p.status === 'Unpaid');
   const myPending = state.payments.filter(
@@ -70,9 +75,21 @@ export function OverviewTab({
               style={{ width: `${Math.max(0, reservePct)}%` }}
             />
           </div>
-          <p className="mt-2 text-xs text-slate-500 font-mono tabular-nums">
-            Target {formatKes(state.emergencyTarget)} · {reservePct}% funded
-          </p>
+          <div className="mt-2 flex items-center justify-between gap-2">
+            <p className="text-xs text-slate-500 font-mono tabular-nums">
+              Target {formatKes(state.emergencyTarget)} · {reservePct}% funded
+            </p>
+            {currentUser.role === 'Treasurer' && (
+              <button
+                type="button"
+                onClick={() => setReserveModalOpen(true)}
+                className="inline-flex items-center gap-1 text-xs font-semibold text-blue-900 hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <Pencil className="w-3 h-3" />
+                Edit / Record
+              </button>
+            )}
+          </div>
         </div>
 
         <div className="bg-white border border-slate-200 rounded-xl p-5">
@@ -306,6 +323,13 @@ export function OverviewTab({
           </div>
         </div>
       </div>
+      <ReserveModal
+        open={reserveModalOpen}
+        onClose={() => setReserveModalOpen(false)}
+        currentBalance={state.emergencyReserveBalance}
+        targetBalance={state.emergencyTarget}
+        onStateUpdate={onStateUpdate}
+      />
     </div>
   );
 }

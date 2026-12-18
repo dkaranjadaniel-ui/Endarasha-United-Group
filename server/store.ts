@@ -89,8 +89,10 @@ export function computeBalances(db: DatabaseSchema): {
     }
   }
 
+  const reserveAdjustmentDelta = (db.reserveAdjustments || []).reduce((sum, r) => sum + r.amount, 0);
+
   return {
-    emergencyReserveBalance: emergencyIn - welfareDisbursed,
+    emergencyReserveBalance: emergencyIn - welfareDisbursed + reserveAdjustmentDelta,
     burialTransportBalance: burialIn - burialAndWelfareExpenses,
     agmPartyFundBalance: agmIn - agmExpenses,
   };
@@ -161,6 +163,7 @@ export function buildClientState(db: DatabaseSchema, viewer: StoredMember): Syst
     payments: visiblePayments,
     cases: visibleCases,
     expenses: db.expenses,
+    reserveAdjustments: db.reserveAdjustments || [],
     agmRecords: db.agmRecords,
     notifications: db.notifications,
     bylaws: db.bylaws,

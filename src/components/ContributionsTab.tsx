@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Bell, CheckCircle2, Printer, Receipt, Search, Smartphone, X } from 'lucide-react';
+import { Bell, CheckCircle2, PlusCircle, Printer, Receipt, Search, Smartphone, X } from 'lucide-react';
 import {
   apiRequest,
   enqueueOfflineAction,
@@ -50,6 +50,12 @@ export function ContributionsTab({
 
   // Receipt modal
   const [receiptPayment, setReceiptPayment] = useState<ContributionPayment | null>(null);
+
+  // Treasurer manual contribution recording modal
+  const [manualOpen, setManualOpen] = useState(false);
+  const [manualPaymentId, setManualPaymentId] = useState('');
+  const [manualMethod, setManualMethod] = useState<'M-Pesa' | 'Cash'>('M-Pesa');
+  const [manualMpesaCode, setManualMpesaCode] = useState('');
 
   const selectedCall: ContributionCall | undefined =
     state.calls.find((c) => c.id === selectedCallId) || state.calls[0];
@@ -164,6 +170,35 @@ export function ContributionsTab({
     }
   };
 
+  const openManualModal = (target?: ContributionPayment) => {
+    const unpaidOrPending = callPayments.filter((p) => p.status !== 'Paid');
+    const chosen = target || unpaidOrPending[0];
+    setManualPaymentId(chosen?.id || '');
+    setManualMethod(chosen?.method === 'Cash' ? 'Cash' : 'M-Pesa');
+    setManualMpesaCode(chosen?.mpesaCode || '');
+    setError('');
+    setManualOpen(true);
+  };
+
+  const handleManualSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    const target = state.payments.find((p) => p.id === manualPaymentId);
+    if (!target) {
+      setError('Select an unpaid or pending member contribution to record.');
+      return;
+    }
+    const cleanCode = manualMethod === 'M-Pesa' ? manualMpesaCode.trim().toUpperCase() : undefined;
+    if (manualMethod === 'M-Pesa' && cleanCode && cleanCode.length < 4) {
+      setError('Enter a valid M-Pesa code or leave it blank to auto-tag MPESA-CONF.');
+      return;
+    }
+    setManualOpen(false);
+    await handleConfirmPayment(
+      { ...target, mpesaCode: cleanCode },
+      manualMethod
+    );
+  };
+
   const handleSendReminder = async () => {
     if (!selectedCall) return;
     setError('');
@@ -249,6 +284,16 @@ export function ContributionsTab({
                   {formatKes(totalCollected)} / {formatKes(totalExpected)} ({paidCount}/{callPayments.length})
                 </p>
               </div>
+              {isTreasurer && paidCount < callPayments.length && (
+                <button
+                  type="button"
+                  onClick={() => openManualModal()}
+                  className="px-3.5 py-2 bg-blue-900 hover:bg-blue-800 text-xs font-medium text-white rounded-lg flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                >
+                  <PlusCircle className="w-3.5 h-3.5" />
+                  Record Contribution
+                </button>
+              )}
               {isPrincipal && paidCount < callPayments.length && (
                 <button
                   onClick={handleSendReminder}
@@ -362,21 +407,21 @@ export function ContributionsTab({
                         {isTreasurer && p.status === 'Pending Verification' && (
                           <button
                             type="button"
-                            onClick={() => handleConfirmPayment(p, 'M-Pesa')}
+                            onClick={() => openManualModal(p)}
                             disabled={busyId === p.id}
                             className="px-2.5 py-1 bg-blue-900 hover:bg-blue-800 text-white rounded-md font-medium whitespace-nowrap cursor-pointer"
                           >
-                            Verify M-Pesa
+                            Verify / Record
                           </button>
                         )}
                         {isTreasurer && p.status === 'Unpaid' && (
                           <button
                             type="button"
-                            onClick={() => handleConfirmPayment(p, 'Cash')}
+                            onClick={() => openManualModal(p)}
                             disabled={busyId === p.id}
-                            className="px-2.5 py-1 border border-slate-300 hover:bg-slate-100 text-slate-800 rounded-md font-medium whitespace-nowrap cursor-pointer"
+                            className="px-2.5 py-1 border border-blue-900 text-blue-900 hover:bg-blue-50 rounded-md font-medium whitespace-nowrap cursor-pointer"
                           >
-                            Record Cash
+                            Record Payment
                           </button>
                         )}
                       </div>
@@ -536,6 +581,117 @@ export function ContributionsTab({
                 Close
               </button>
             </div>
+          </div>
+        </div>
+      )}
+      {/* Treasurer Manual Contribution Recording Modal */}
+      {manualOpen && (
+        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white border border-slate-200 rounded-xl w-full max-w-md p-6">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-200">
+              <div className="flex items-center gap-2">
+                <PlusCircle className="w-4 h-4 text-blue-900" />
+                <h2 className="text-base font-semibold text-slate-900">Record Member Contribution</h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setManualOpen(false)}
+                className="p-1 text-slate-400 hover:text-slate-700 cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <form onSubmit={handleManualSubmit} className="mt-4 space-y-4">
+              <div>
+                <p className="text-xs text-slate-500">Contribution Call</p>
+                <p className="text-sm font-semibold text-slate-900 mt-0.5">{selectedCall?.title}</p>
+              </div>
+
+              <div>
+                <label className="block text-xs font-medium text-slate-700 mb-1">
+                  Member (Unpaid or Pending Verification)
+                </label>
+                <select
+                  required
+                  value={manualPaymentId}
+                  onChange={(e) => {
+                    const id = e.target.value;
+                    setManualPaymentId(id);
+                    const found = callPayments.find((p) => p.id === id);
+                    if (found?.mpesaCode) {
+                      setManualMethod('M-Pesa');
+                      setManualMpesaCode(found.mpesaCode);
+                    }
+                  }}
+                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white"
+                >
+                  {callPayments
+                    .filter((p) => p.status !== 'Paid')
+                    .map((p) => (
+                      <option key={p.id} value={p.id}>
+                        {p.membershipNumber} · {p.memberName} ({formatKes(p.amountDue)} — {p.status})
+                      </option>
+                    ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                  Payment Method
+                </label>
+                <div className="grid grid-cols-2 gap-2">
+                  {(['M-Pesa', 'Cash'] as const).map((m) => (
+                    <button
+                      key={m}
+                      type="button"
+                      onClick={() => setManualMethod(m)}
+                      className={`py-2 px-3 rounded-lg border text-xs font-semibold cursor-pointer ${
+                        manualMethod === m
+                          ? 'bg-blue-950 text-white border-blue-950'
+                          : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
+                      }`}
+                    >
+                      {m}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {manualMethod === 'M-Pesa' && (
+                <div>
+                  <label className="block text-xs font-medium text-slate-700 mb-1">
+                    M-Pesa Transaction Code (Optional)
+                  </label>
+                  <input
+                    type="text"
+                    value={manualMpesaCode}
+                    onChange={(e) => setManualMpesaCode(e.target.value.toUpperCase())}
+                    placeholder="e.g. UBM94K7P21"
+                    className="w-full px-3 py-2 text-sm font-mono uppercase border border-slate-300 rounded-lg"
+                  />
+                  <p className="mt-1 text-[11px] text-slate-500">
+                    Enter the M-Pesa confirmation code received on 0720402136, or leave blank if already verified.
+                  </p>
+                </div>
+              )}
+
+              <div className="flex justify-end gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setManualOpen(false)}
+                  className="px-4 py-2 border border-slate-300 text-xs font-medium rounded-lg text-slate-700 cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="px-4 py-2 bg-blue-900 hover:bg-blue-800 text-white text-xs font-medium rounded-lg cursor-pointer"
+                >
+                  {isOffline ? 'Queue Confirmation' : 'Confirm & Issue Receipt'}
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       )}

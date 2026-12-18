@@ -10,6 +10,7 @@ import type {
   ExpenseRecord,
   Member,
   NotificationItem,
+  ReserveAdjustment,
   WelfareCase,
 } from '../src/types';
 
@@ -30,6 +31,7 @@ export interface DatabaseSchema {
   payments: ContributionPayment[];
   cases: WelfareCase[];
   expenses: ExpenseRecord[];
+  reserveAdjustments?: ReserveAdjustment[];
   agmRecords: AgmRecord[];
   notifications: NotificationItem[];
   bylaws: BylawsState;
@@ -627,6 +629,7 @@ export function createInitialDatabase(): DatabaseSchema {
     payments,
     cases,
     expenses,
+    reserveAdjustments: [],
     agmRecords,
     notifications,
     bylaws,

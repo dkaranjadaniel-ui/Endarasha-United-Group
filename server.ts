@@ -14,7 +14,13 @@ import {
   saveDatabase,
   stripMemberSecrets,
 } from './server/store';
-import type { CommitteeRole, ContributionCall, WelfareCase } from './src/types';
+import type {
+  CommitteeRole,
+  ContributionCall,
+  ReserveAdjustment,
+  ReserveAdjustmentMode,
+  WelfareCase,
+} from './src/types';
 
 dotenv.config();
 
@@ -949,6 +955,95 @@ async function startServer() {
     addAudit(db, actor, 'Expenditure Recorded', `Recorded ${fund} expense of KES ${expense.amount.toLocaleString()} (${expense.category}).`);
     saveDatabase(db);
     res.json({ expense, state: buildClientState(db, actor) });
+  });
+
+  // --- EMERGENCY PREPAREDNESS RESERVE RECORD / EDIT (TREASURER) ---
+  app.post('/api/reserve', authenticate, (req: AuthedRequest, res: Response) => {
+    const actor = req.member!;
+    if (actor.role !== 'Treasurer') {
+      res.status(403).json({ error: 'Only the Treasurer (Isaac Chege) can record or edit the Emergency Preparedness Reserve.' });
+      return;
+    }
+    const { mode, amount, reason, date } = req.body as {
+      mode?: ReserveAdjustmentMode;
+      amount?: number;
+      reason?: string;
+      date?: string;
+    };
+
+    const validModes: ReserveAdjustmentMode[] = ['Add', 'Deduct', 'Set Balance'];
+    if (!mode || !validModes.includes(mode)) {
+      res.status(400).json({ error: 'Adjustment mode must be Add, Deduct, or Set Balance.' });
+      return;
+    }
+
+    const numericAmount = Number(amount);
+    if (!Number.isFinite(numericAmount) || (mode === 'Set Balance' ? numericAmount < 0 : numericAmount <= 0)) {
+      res.status(400).json({
+        error:
+          mode === 'Set Balance'
+            ? 'New Emergency Reserve balance must be KES 0 or greater.'
+            : 'Amount must be greater than KES 0.',
+      });
+      return;
+    }
+
+    const cleanReason = String(reason || '').trim();
+    if (!cleanReason) {
+      res.status(400).json({ error: 'A clear reason or reference note is required.' });
+      return;
+    }
+
+    const db = loadDatabase();
+    db.reserveAdjustments = db.reserveAdjustments || [];
+    const previousBalance = computeBalances(db).emergencyReserveBalance;
+    const roundedInput = Math.round(numericAmount);
+
+    let delta = 0;
+    if (mode === 'Add') {
+      delta = roundedInput;
+    } else if (mode === 'Deduct') {
+      delta = -roundedInput;
+    } else {
+      delta = roundedInput - previousBalance;
+    }
+
+    const newBalance = previousBalance + delta;
+    if (newBalance < 0) {
+      res.status(400).json({
+        error: `Cannot deduct KES ${roundedInput.toLocaleString()} when current Emergency Reserve is KES ${previousBalance.toLocaleString()}.`,
+      });
+      return;
+    }
+
+    const nowIso = new Date().toISOString();
+    const adjustment: ReserveAdjustment = {
+      id: `res-${crypto.randomUUID().slice(0, 8)}`,
+      mode,
+      amount: delta,
+      previousBalance,
+      newBalance,
+      reason: cleanReason,
+      date: date || nowIso.slice(0, 10),
+      recordedBy: actor.fullName,
+      createdAt: nowIso,
+      reference: `RES-${new Date().getFullYear()}-${String(db.reserveAdjustments.length + 1).padStart(3, '0')}`,
+    };
+
+    db.reserveAdjustments.unshift(adjustment);
+
+    const actionLabel = mode === 'Set Balance' ? 'Emergency Reserve Edited' : 'Emergency Reserve Recorded';
+    const deltaLabel = delta >= 0 ? `+KES ${delta.toLocaleString()}` : `-KES ${Math.abs(delta).toLocaleString()}`;
+    addAudit(
+      db,
+      actor,
+      actionLabel,
+      `${mode}: KES ${previousBalance.toLocaleString()} -> KES ${newBalance.toLocaleString()} (${deltaLabel}). Reason: ${cleanReason} (${adjustment.reference}).`
+    );
+
+    tryPromoteQueuedCases(db, actor);
+    saveDatabase(db);
+    res.json({ adjustment, state: buildClientState(db, actor) });
   });
 
   // --- AGM & END-OF-YEAR PARTY ---

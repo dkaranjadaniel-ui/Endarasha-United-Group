@@ -230,6 +230,21 @@ export interface BylawsState {
   acknowledgements: BylawsAcknowledgement[];
 }
 
+export type ReserveAdjustmentMode = 'Add' | 'Deduct' | 'Set Balance';
+
+export interface ReserveAdjustment {
+  id: string;
+  mode: ReserveAdjustmentMode;
+  amount: number;
+  previousBalance: number;
+  newBalance: number;
+  reason: string;
+  date: string;
+  recordedBy: string;
+  createdAt: string;
+  reference: string;
+}
+
 export interface AuditEntry {
   id: string;
   timestamp: string;
@@ -254,6 +269,7 @@ export interface SystemState {
   payments: ContributionPayment[];
   cases: WelfareCase[];
   expenses: ExpenseRecord[];
+  reserveAdjustments?: ReserveAdjustment[];
   agmRecords: AgmRecord[];
   notifications: NotificationItem[];
   bylaws: BylawsState;

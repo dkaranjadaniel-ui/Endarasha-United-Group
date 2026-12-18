@@ -1,7 +1,8 @@
 import { useState, type FormEvent } from 'react';
-import { Download, Plus, Printer, X } from 'lucide-react';
+import { Download, Pencil, Plus, Printer, X } from 'lucide-react';
 import { apiRequest, downloadCsv, formatDateShort, formatKes } from '../lib/api';
 import type { FundAccount, Member, SystemState } from '../types';
+import { ReserveModal } from './ReserveModal';
 
 interface ReportsTabProps {
   state: SystemState;
@@ -24,6 +25,7 @@ export function ReportsTab({ state, currentUser, onStateUpdate }: ReportsTabProp
   const [expDesc, setExpDesc] = useState('');
   const [expAmount, setExpAmount] = useState('');
   const [expDate, setExpDate] = useState(new Date().toISOString().slice(0, 10));
+  const [reserveOpen, setReserveOpen] = useState(false);
   const [error, setError] = useState('');
 
   const callMap = new Map(state.calls.map((c) => [c.id, c]));
@@ -46,6 +48,8 @@ export function ReportsTab({ state, currentUser, onStateUpdate }: ReportsTabProp
   const agmExpenses = state.expenses
     .filter((e) => e.fund === 'AGM & Party Fund')
     .reduce((s, e) => s + e.amount, 0);
+  const reserveAdjustments = state.reserveAdjustments || [];
+  const reserveAdjustmentDelta = reserveAdjustments.reduce((s, r) => s + r.amount, 0);
 
   const dailyPayments = paidPayments.filter((p) => (p.verifiedAt || '').slice(0, 10) === selectedDate);
   const memberPayments = state.payments.filter((p) => p.memberId === selectedMemberId);
@@ -116,6 +120,20 @@ export function ReportsTab({ state, currentUser, onStateUpdate }: ReportsTabProp
           c.status === 'Approved - Disbursed' ? c.benefitAmount : 0,
         ])
       );
+    } else if (activeReport === 'emergency') {
+      downloadCsv(
+        'Endarasha_Emergency_Reserve_Statement.csv',
+        ['Date', 'Reference', 'Action', 'Reason', 'Change (KES)', 'New Balance (KES)', 'Recorded By'],
+        reserveAdjustments.map((r) => [
+          r.date,
+          r.reference,
+          r.mode,
+          r.reason,
+          r.amount,
+          r.newBalance,
+          r.recordedBy,
+        ])
+      );
     } else {
       downloadCsv(
         'Endarasha_Annual_Financial_Statement.csv',
@@ -124,7 +142,14 @@ export function ReportsTab({ state, currentUser, onStateUpdate }: ReportsTabProp
           ['Welfare Fund', 'Total Contributions Collected', welfareCollected],
           ['Welfare Fund', 'Total Welfare Benefits Disbursed', -welfareDisbursed],
           ['Welfare Fund', 'Burial & Welfare Expenses', -welfareExpenses],
-          ['Welfare Fund', 'Net Welfare & Reserve Balance', welfareCollected - welfareDisbursed - welfareExpenses],
+          ...(reserveAdjustmentDelta !== 0
+            ? [['Welfare Fund', 'Emergency Reserve Adjustments', reserveAdjustmentDelta]]
+            : []),
+          [
+            'Welfare Fund',
+            'Net Welfare & Reserve Balance',
+            welfareCollected - welfareDisbursed - welfareExpenses + reserveAdjustmentDelta,
+          ],
           ['AGM & Party Fund', 'Total AGM & Party Contributions', agmCollected],
           ['AGM & Party Fund', 'Total AGM & Party Expenditure', -agmExpenses],
           ['AGM & Party Fund', 'Net AGM & Party Balance', agmCollected - agmExpenses],
@@ -162,14 +187,24 @@ export function ReportsTab({ state, currentUser, onStateUpdate }: ReportsTabProp
 
         <div className="flex flex-wrap items-center gap-2 shrink-0">
           {isTreasurer && (
-            <button
-              type="button"
-              onClick={() => setExpOpen(true)}
-              className="px-3.5 py-2 bg-blue-900 hover:bg-blue-800 text-white text-xs font-medium rounded-lg flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
-            >
-              <Plus className="w-3.5 h-3.5" />
-              Record Expense
-            </button>
+            <>
+              <button
+                type="button"
+                onClick={() => setReserveOpen(true)}
+                className="px-3.5 py-2 bg-[#F59E0B] hover:bg-[#D97706] text-white text-xs font-semibold rounded-lg flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+              >
+                <Pencil className="w-3.5 h-3.5" />
+                Edit / Record Reserve
+              </button>
+              <button
+                type="button"
+                onClick={() => setExpOpen(true)}
+                className="px-3.5 py-2 bg-blue-900 hover:bg-blue-800 text-white text-xs font-medium rounded-lg flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                Record Expense
+              </button>
+            </>
           )}
           <button
             type="button"
@@ -218,10 +253,23 @@ export function ReportsTab({ state, currentUser, onStateUpdate }: ReportsTabProp
                   <dt className="text-slate-600">Burial Representative Transport & Welfare Expenses</dt>
                   <dd className="font-mono tabular-nums text-red-700">-{formatKes(welfareExpenses)}</dd>
                 </div>
+                {reserveAdjustmentDelta !== 0 && (
+                  <div className="flex justify-between">
+                    <dt className="text-slate-600">Emergency Reserve Recorded Adjustments</dt>
+                    <dd
+                      className={`font-mono tabular-nums font-medium ${
+                        reserveAdjustmentDelta >= 0 ? 'text-emerald-700' : 'text-red-700'
+                      }`}
+                    >
+                      {reserveAdjustmentDelta >= 0 ? '+' : '-'}
+                      {formatKes(Math.abs(reserveAdjustmentDelta))}
+                    </dd>
+                  </div>
+                )}
                 <div className="flex justify-between pt-3 border-t border-slate-200 text-sm font-semibold">
                   <dt className="text-slate-900">Net Welfare Account Balance</dt>
                   <dd className="font-mono tabular-nums text-blue-900">
-                    {formatKes(welfareCollected - welfareDisbursed - welfareExpenses)}
+                    {formatKes(welfareCollected - welfareDisbursed - welfareExpenses + reserveAdjustmentDelta)}
                   </dd>
                 </div>
               </dl>
@@ -461,50 +509,133 @@ export function ReportsTab({ state, currentUser, onStateUpdate }: ReportsTabProp
 
       {/* Report 5: Emergency Preparedness Fund Statement */}
       {activeReport === 'emergency' && (
-        <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-5">
-          <div className="border-b border-slate-200 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <h2 className="text-base font-semibold text-slate-900">
-                Emergency Preparedness Fund & Burial Transport Statement
-              </h2>
-              <p className="text-xs text-slate-500">
-                Permanent {formatKes(state.emergencyTarget)} reserve (KES 500 startup per member) replenished after each claim.
-              </p>
+        <div className="space-y-6">
+          <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-5">
+            <div className="border-b border-slate-200 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 className="text-base font-semibold text-slate-900">
+                  Emergency Preparedness Fund & Burial Transport Statement
+                </h2>
+                <p className="text-xs text-slate-500">
+                  Permanent {formatKes(state.emergencyTarget)} reserve (KES 500 startup per member) replenished after each claim.
+                </p>
+              </div>
+              <div className="flex items-center gap-4">
+                <div className="text-right">
+                  <p className="text-xs text-slate-500">Current Emergency Reserve</p>
+                  <p className="text-xl font-semibold font-mono tabular-nums text-blue-900">
+                    {formatKes(state.emergencyReserveBalance)} / {formatKes(state.emergencyTarget)}
+                  </p>
+                </div>
+                {isTreasurer && (
+                  <button
+                    type="button"
+                    onClick={() => setReserveOpen(true)}
+                    className="px-3.5 py-2 bg-blue-900 hover:bg-blue-800 text-white text-xs font-medium rounded-lg flex items-center gap-1.5 whitespace-nowrap cursor-pointer no-print"
+                  >
+                    <Pencil className="w-3.5 h-3.5" />
+                    Record / Edit Reserve
+                  </button>
+                )}
+              </div>
             </div>
-            <div className="text-right">
-              <p className="text-xs text-slate-500">Current Emergency Reserve</p>
-              <p className="text-xl font-semibold font-mono tabular-nums text-blue-900">
-                {formatKes(state.emergencyReserveBalance)} / {formatKes(state.emergencyTarget)}
-              </p>
+
+            <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 text-xs">
+              <div className="p-4 rounded-lg border border-slate-200">
+                <p className="text-slate-500">Startup Preparedness Collected</p>
+                <p className="mt-1 text-lg font-semibold font-mono tabular-nums text-slate-900">
+                  {formatKes(
+                    paidPayments
+                      .filter((p) => callMap.get(p.callId)?.category === 'Emergency Preparedness')
+                      .reduce((s, p) => s + p.amountPaid, 0)
+                  )}
+                </p>
+              </div>
+              <div className="p-4 rounded-lg border border-slate-200">
+                <p className="text-slate-500">Replenishment Collected</p>
+                <p className="mt-1 text-lg font-semibold font-mono tabular-nums text-slate-900">
+                  {formatKes(
+                    paidPayments
+                      .filter((p) => callMap.get(p.callId)?.category === 'Welfare Replenishment')
+                      .reduce((s, p) => s + p.amountPaid, 0)
+                  )}
+                </p>
+              </div>
+              <div className="p-4 rounded-lg border border-slate-200">
+                <p className="text-slate-500">Treasurer Reserve Adjustments</p>
+                <p
+                  className={`mt-1 text-lg font-semibold font-mono tabular-nums ${
+                    reserveAdjustmentDelta >= 0 ? 'text-slate-900' : 'text-red-700'
+                  }`}
+                >
+                  {reserveAdjustmentDelta >= 0 ? '+' : '-'}
+                  {formatKes(Math.abs(reserveAdjustmentDelta))}
+                </p>
+              </div>
+              <div className="p-4 rounded-lg border border-slate-200">
+                <p className="text-slate-500">Burial Transport Net Balance</p>
+                <p className="mt-1 text-lg font-semibold font-mono tabular-nums text-slate-900">
+                  {formatKes(state.burialTransportBalance)}
+                </p>
+              </div>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-            <div className="p-4 rounded-lg border border-slate-200">
-              <p className="text-slate-500">Startup Preparedness Collected</p>
-              <p className="mt-1 text-lg font-semibold font-mono tabular-nums text-slate-900">
-                {formatKes(
-                  paidPayments
-                    .filter((p) => callMap.get(p.callId)?.category === 'Emergency Preparedness')
-                    .reduce((s, p) => s + p.amountPaid, 0)
-                )}
-              </p>
+          <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+            <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-2">
+              <div>
+                <h3 className="text-sm font-semibold text-slate-900">
+                  Emergency Reserve Adjustments & Manual Entries
+                </h3>
+                <p className="text-xs text-slate-500">
+                  Audit ledger of manual additions, deductions, and balance edits recorded by the Treasurer.
+                </p>
+              </div>
             </div>
-            <div className="p-4 rounded-lg border border-slate-200">
-              <p className="text-slate-500">Replenishment Collected</p>
-              <p className="mt-1 text-lg font-semibold font-mono tabular-nums text-slate-900">
-                {formatKes(
-                  paidPayments
-                    .filter((p) => callMap.get(p.callId)?.category === 'Welfare Replenishment')
-                    .reduce((s, p) => s + p.amountPaid, 0)
-                )}
-              </p>
-            </div>
-            <div className="p-4 rounded-lg border border-slate-200">
-              <p className="text-slate-500">Burial Transport Net Balance</p>
-              <p className="mt-1 text-lg font-semibold font-mono tabular-nums text-slate-900">
-                {formatKes(state.burialTransportBalance)}
-              </p>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr className="border-b border-slate-200 bg-slate-50/70 text-[11px] text-slate-500">
+                    <th className="py-3 px-4">Date</th>
+                    <th className="py-3 px-4">Ref</th>
+                    <th className="py-3 px-4">Action</th>
+                    <th className="py-3 px-4">Reason</th>
+                    <th className="py-3 px-4">Recorded By</th>
+                    <th className="py-3 px-4 text-right">Change</th>
+                    <th className="py-3 px-4 text-right">Balance After</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {reserveAdjustments.length === 0 ? (
+                    <tr>
+                      <td colSpan={7} className="py-8 text-center text-slate-500">
+                        No manual Emergency Reserve adjustments have been recorded yet.
+                      </td>
+                    </tr>
+                  ) : (
+                    reserveAdjustments.map((adj) => (
+                      <tr key={adj.id}>
+                        <td className="py-3 px-4 font-mono text-slate-600">{formatDateShort(adj.date)}</td>
+                        <td className="py-3 px-4 font-mono text-slate-700">{adj.reference}</td>
+                        <td className="py-3 px-4 font-medium text-slate-800">{adj.mode}</td>
+                        <td className="py-3 px-4 text-slate-700">{adj.reason}</td>
+                        <td className="py-3 px-4 text-slate-600">{adj.recordedBy}</td>
+                        <td
+                          className={`py-3 px-4 text-right font-mono tabular-nums font-medium ${
+                            adj.amount >= 0 ? 'text-emerald-700' : 'text-red-700'
+                          }`}
+                        >
+                          {adj.amount >= 0 ? '+' : '-'}
+                          {formatKes(Math.abs(adj.amount))}
+                        </td>
+                        <td className="py-3 px-4 text-right font-mono tabular-nums font-semibold text-slate-900">
+                          {formatKes(adj.newBalance)}
+                        </td>
+                      </tr>
+                    ))
+                  )}
+                </tbody>
+              </table>
             </div>
           </div>
         </div>
@@ -594,6 +725,13 @@ export function ReportsTab({ state, currentUser, onStateUpdate }: ReportsTabProp
           </div>
         </div>
       )}
+      <ReserveModal
+        open={reserveOpen}
+        onClose={() => setReserveOpen(false)}
+        currentBalance={state.emergencyReserveBalance}
+        targetBalance={state.emergencyTarget}
+        onStateUpdate={onStateUpdate}
+      />
     </div>
   );
 }
